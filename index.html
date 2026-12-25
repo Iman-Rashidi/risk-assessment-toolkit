@@ -182,3 +182,107 @@ render();drawFish();calcRPN();setLang(localStorage.lang||'de');
 <p><b>ریسک باقی‌مانده:</b> پس از اقدامات L/S را دوباره امتیاز دهید. مثال: 3×4=12 ← مجوز+نگهبانی آتش+حذف مواد قابل اشتعال ← L به ۲ می‌رسد ← 2×4=8. S معمولاً ثابت می‌ماند مگر فعالیت اساساً تغییر کند. ریسک باقی‌مانده باید قابل قبول و مستند باشد.</p>
 <h3>FMEA: S/O/D از ۱ تا ۱۰ و RPN</h3><p>S شدت: ۱ هیچ، ۲ تا ۳ کم، ۴ تا ۶ متوسط، ۷ تا ۸ زیاد، ۹ بسیار زیاد/ایمنی-قانونی، ۱۰ خطرناک بدون هشدار. O وقوع: ۱ تقریباً غیرممکن تا ۱۰ تقریباً قطعی. D شناسایی: ۱ شناسایی تقریباً قطعی تا ۱۰ تقریباً هرگز شناسایی نمی‌شود. <b>RPN=S×O×D</b> (۱ تا ۱۰۰۰). راهنمای اولویت، نه آستانه قانونی: ۱ تا ۴۰ کم، ۴۱ تا ۱۰۰ متوسط، ۱۰۱ تا ۲۰۰ زیاد، بالای ۲۰۰ بسیار زیاد/اقدام فوری. <b>S≥9 همیشه نیازمند اقدام است.</b> مثال‌ها: عدم ذوب و اتصال 8×4×5=160 ← اقدامات ← 48. خرابی کنترل دسترسی 7×5×6=210 ← قفل/هشدار/گشت ← 42. RPN برابر یعنی خطر برابر نیست — شدت اهمیت جداگانه دارد.</p>
 <h3>از صفر تا صد (اولین اجرای کامل در ۱۵ دقیقه)</h3><ol><li>زبان را انتخاب کنید.</li><li>یک فعالیت انتخاب کنید، مثلاً جوشکاری کنار دروازه.</li><li>خطر را مشخص بنویسید.</li><li>L و S را از مقیاس‌ها انتخاب و روی خانه ماتریس کلیک کنید.</li><li>اقدامات را بر اساس سلسله‌مراتب بنویسید، مسئول+مهلت اضافه و ریسک را ثبت کنید.</li><li>برای علت‌ها استخوان ماهی 6M را کامل کنید.</li><li>برای حالت‌های خرابی S/O/D در FMEA را امتیاز دهید، RPN را بخوانید، اقدامات را اضافه کنید.</li><li>پس از اقدامات ریسک باقی‌مانده/RPN جدید را برآورد کنید.</li><li>خروجی CSV/PDF بگیرید و به شیفت بعدی تحویل دهید.</li><li>بازخورد بفرستید: چه قابلیتی کم است؟</li></ol></details>`;document.querySelector('main').appendChild(s)});</script>
+
+<script>document.addEventListener('DOMContentLoaded',()=>{let s=document.createElement('section');s.innerHTML=`<h2>📚 Glossary & Label Audit / Glossar & Beschriftungen / واژه‌نامه و برچسب‌ها</h2>
+<details open><summary><b>Deutsch — Jede Abkürzung, jeder Button, jedes Feld einfach erklärt</b></summary>
+<table><tr><th>Begriff/Button/Feld</th><th>Was bedeutet es? Beispiel</th></tr>
+<tr><td>HSE</td><td>Health, Safety & Environment = Gesundheit, Arbeitssicherheit & Umwelt. Beispiel: HSE prüft Heißarbeit und Brandwache.</td></tr>
+<tr><td>QC</td><td>Quality Control = Qualitätskontrolle. Beispiel: QC prüft Schweißnaht mit VT/UT.</td></tr>
+<tr><td>Security</td><td>Sicherheit/Schutz vor unbefugtem Zutritt, Diebstahl, Sabotage. Beispiel: Tor, Kamera, Rundgang.</td></tr>
+<tr><td>Dipl.-Ing.</td><td>Diplom-Ingenieur, akademischer Ingenieur-Titel des Autors Iman Rashidi.</td></tr>
+<tr><td>NRW</td><td>Nordrhein-Westfalen, Bundesland von Essen.</td></tr>
+<tr><td>Hazard / Gefährdung</td><td>Quelle möglicher Schädigung. Beispiel: Funkenflug, Strom, offenes Tor.</td></tr>
+<tr><td>Controls / Maßnahmen</td><td>Was das Risiko senkt. Beispiel: Freigabe, Absperrung, Brandwache.</td></tr>
+<tr><td>Owner / Verantwortlich</td><td>Person/Rolle, die Maßnahme umsetzt. Beispiel: HSE, Schichtleiter.</td></tr>
+<tr><td>Due / Frist</td><td>Datum, bis wann erledigt. Beispiel: 2026-01-15.</td></tr>
+<tr><td>L</td><td>Likelihood = Eintrittswahrscheinlichkeit 1–5.</td></tr><tr><td>S (Matrix)</td><td>Severity = Schwere 1–5.</td></tr>
+<tr><td>Score</td><td>Risikowert L×S, 1–25, Farbe zeigt Band.</td></tr>
+<tr><td>✕ Button</td><td>Zeile löschen. Vorsicht: kein Papierkorb, vorher exportieren.</td></tr>
+<tr><td>Export CSV</td><td>CSV = Comma-Separated Values, Tabelle für Excel. Datei risk-register.csv wird heruntergeladen.</td></tr>
+<tr><td>Export JSON</td><td>JSON = JavaScript Object Notation, strukturierte Daten für Software/Sicherung.</td></tr>
+<tr><td>Print/PDF</td><td>Druckansicht öffnen, als PDF speichern für Übergabe/Audit.</td></tr>
+<tr><td>Effect / Wirkung</td><td>Problem/Folge im Fishbone-Kopf. Beispiel: Bindefehler.</td></tr>
+<tr><td>6M</td><td>Manpower, Machine, Material, Method, Measurement, Environment = Mensch, Maschine, Material, Methode, Messung, Milieu.</td></tr>
+<tr><td>FMEA</td><td>Failure Mode and Effects Analysis = Fehlerarten- und Auswirkungsanalyse.</td></tr>
+<tr><td>Failure Mode</td><td>Fehlerart: Wie kann es versagen? Beispiel: Bindefehler, Zutrittskontrolle versagt.</td></tr>
+<tr><td>S/O/D (FMEA)</td><td>S Severity Schwere, O Occurrence Auftreten, D Detection Entdeckung, je 1–10. D=10 heißt fast nie entdeckt, also schlecht.</td></tr>
+<tr><td>RPN</td><td>Risk Priority Number = Risikoprioritätszahl = S×O×D, 1–1000. Beispiel 8×4×5=160.</td></tr>
+<tr><td>Actions</td><td>Maßnahmen, die O oder D senken. Beispiel: WPS prüfen, UT.</td></tr>
+<tr><td>PPE / PSA</td><td>Personal Protective Equipment = Persönliche Schutzausrüstung. Beispiel: Helm, Handschuhe, Schutzbrille. Letzte Stufe der Maßnahmenhierarchie.</td></tr>
+<tr><td>PDCA</td><td>Plan-Do-Check-Act = Planen-Tun-Prüfen-Handeln, Verbesserungskreis.</td></tr>
+<tr><td>ALARP</td><td>As Low As Reasonably Practicable = so niedrig wie vernünftigerweise möglich.</td></tr>
+<tr><td>WPS</td><td>Welding Procedure Specification = Schweißanweisung mit Parametern.</td></tr>
+<tr><td>VT / UT</td><td>VT Visual Testing Sichtprüfung; UT Ultrasonic Testing Ultraschallprüfung.</td></tr>
+<tr><td>DOI</td><td>Digital Object Identifier, dauerhafter Link zu Publikation. Beispiel: 10.5281/zenodo.25642018.</td></tr>
+<tr><td>ORCID</td><td>Open Researcher and Contributor ID, eindeutige Forscher-ID. Beispiel: 0009-0009-2167-8236.</td></tr>
+<tr><td>GitHub Issue</td><td>Öffentlicher Feedback-/Aufgaben-Eintrag im Repository.</td></tr>
+<tr><td>Checkboxen Feedback</td><td>Ankreuzen, welche Funktionen wichtig sind, dann Button sendet vorbefülltes Issue.</td></tr>
+<tr><td>localStorage</td><td>Speicher nur in Ihrem Browser. Anderer Browser = Daten nicht da. Exportieren!</td></tr></table></details>
+<details><summary><b>English — Every abbreviation, button and field explained simply</b></summary>
+<table><tr><th>Term/Button/Field</th><th>What it means, with example</th></tr>
+<tr><td>HSE</td><td>Health, Safety & Environment. Example: HSE checks hot work and fire watch.</td></tr>
+<tr><td>QC</td><td>Quality Control. Example: QC inspects weld seam with VT/UT.</td></tr>
+<tr><td>Security</td><td>Protection against unauthorised access, theft, sabotage. Example: gate, camera, patrol.</td></tr>
+<tr><td>Dipl.-Ing.</td><td>German graduate engineer title of author Iman Rashidi.</td></tr>
+<tr><td>NRW</td><td>North Rhine-Westphalia, German state of Essen.</td></tr>
+<tr><td>Hazard</td><td>Source of possible harm. Example: sparks, electricity, open gate.</td></tr>
+<tr><td>Controls</td><td>What reduces the risk. Example: permit, barrier, fire watch.</td></tr>
+<tr><td>Owner</td><td>Person/role who implements the action. Example: HSE, shift leader.</td></tr>
+<tr><td>Due</td><td>Date by which it must be done.</td></tr>
+<tr><td>L / S (matrix)</td><td>Likelihood 1–5 / Severity 1–5.</td></tr>
+<tr><td>Score</td><td>Risk score L×S, 1–25, colour shows the band.</td></tr>
+<tr><td>✕ button</td><td>Delete row. No recycle bin — export first.</td></tr>
+<tr><td>Export CSV</td><td>CSV = Comma-Separated Values, spreadsheet table for Excel.</td></tr>
+<tr><td>Export JSON</td><td>JSON = JavaScript Object Notation, structured data for software/backup.</td></tr>
+<tr><td>Print/PDF</td><td>Open print view, save as PDF for handover/audit.</td></tr>
+<tr><td>Effect</td><td>Problem/consequence in the Fishbone head. Example: lack of fusion.</td></tr>
+<tr><td>6M</td><td>Manpower, Machine, Material, Method, Measurement, Environment.</td></tr>
+<tr><td>FMEA</td><td>Failure Mode and Effects Analysis.</td></tr>
+<tr><td>Failure Mode</td><td>How can it fail? Example: lack of fusion, access control fails.</td></tr>
+<tr><td>S/O/D (FMEA)</td><td>Severity, Occurrence, Detection, each 1–10. D=10 means almost never detected, i.e. bad.</td></tr>
+<tr><td>RPN</td><td>Risk Priority Number = S×O×D, 1–1000. Example 8×4×5=160.</td></tr>
+<tr><td>Actions</td><td>Measures that reduce O or D. Example: verify WPS, UT.</td></tr>
+<tr><td>PPE</td><td>Personal Protective Equipment. Example: helmet, gloves, goggles. Last level of the hierarchy of controls.</td></tr>
+<tr><td>PDCA</td><td>Plan-Do-Check-Act improvement cycle.</td></tr>
+<tr><td>ALARP</td><td>As Low As Reasonably Practicable.</td></tr>
+<tr><td>WPS</td><td>Welding Procedure Specification with parameters.</td></tr>
+<tr><td>VT / UT</td><td>Visual Testing / Ultrasonic Testing.</td></tr>
+<tr><td>DOI</td><td>Digital Object Identifier, permanent publication link. Example: 10.5281/zenodo.25642018.</td></tr>
+<tr><td>ORCID</td><td>Open Researcher and Contributor ID. Example: 0009-0009-2167-8236.</td></tr>
+<tr><td>GitHub Issue</td><td>Public feedback/task entry in the repository.</td></tr>
+<tr><td>Feedback checkboxes</td><td>Tick important features, button sends a pre-filled issue.</td></tr>
+<tr><td>localStorage</td><td>Storage only in your browser. Different browser = data not there. Export!</td></tr></table></details>
+<details><summary><b>فارسی — هر اختصار، دکمه و فیلد به زبان ساده</b></summary>
+<table><tr><th>اصطلاح/دکمه/فیلد</th><th>معنا با مثال</th></tr>
+<tr><td>HSE</td><td>بهداشت، ایمنی و محیط زیست. مثال: HSE کار گرم و نگهبانی آتش را بررسی می‌کند.</td></tr>
+<tr><td>QC</td><td>کنترل کیفیت. مثال: QC درز جوش را با VT/UT بازرسی می‌کند.</td></tr>
+<tr><td>Security</td><td>امنیت/حفاظت در برابر دسترسی غیرمجاز، سرقت، خرابکاری. مثال: دروازه، دوربین، گشت.</td></tr>
+<tr><td>Dipl.-Ing.</td><td>عنوان مهندس فارغ‌التحصیل آلمانی نویسنده، ایمان رشیدی.</td></tr>
+<tr><td>NRW</td><td>نوردراین-وستفالن، ایالت آلمانی شهر اسن.</td></tr>
+<tr><td>خطر Hazard</td><td>منبع آسیب احتمالی. مثال: جرقه، برق، دروازه باز.</td></tr>
+<tr><td>اقدامات Controls</td><td>آنچه ریسک را کم می‌کند. مثال: مجوز، مانع، نگهبانی آتش.</td></tr>
+<tr><td>مسئول Owner</td><td>شخص/نقشی که اقدام را اجرا می‌کند. مثال: HSE، سرشیفت.</td></tr>
+<tr><td>مهلت Due</td><td>تاریخی که تا آن باید انجام شود.</td></tr>
+<tr><td>L / S (ماتریس)</td><td>احتمال ۱ تا ۵ / شدت ۱ تا ۵.</td></tr>
+<tr><td>امتیاز Score</td><td>امتیاز ریسک L×S، از ۱ تا ۲۵، رنگ بازه را نشان می‌دهد.</td></tr>
+<tr><td>دکمه ✕</td><td>حذف ردیف. سطل بازیافت ندارد — اول خروجی بگیرید.</td></tr>
+<tr><td>Export CSV</td><td>CSV یعنی مقادیر جداشده با ویرگول، جدول برای Excel.</td></tr>
+<tr><td>Export JSON</td><td>JSON داده ساخت‌یافته برای نرم‌افزار/پشتیبان‌گیری است.</td></tr>
+<tr><td>چاپ/PDF</td><td>نمای چاپ را باز و برای تحویل/ممیزی به‌صورت PDF ذخیره کنید.</td></tr>
+<tr><td>اثر Effect</td><td>مسئله/پیامد در سر استخوان ماهی. مثال: عدم ذوب و اتصال.</td></tr>
+<tr><td>6M</td><td>نیروی انسانی، ماشین، مواد، روش، اندازه‌گیری، محیط.</td></tr>
+<tr><td>FMEA</td><td>تحلیل حالت خرابی و اثرهای آن.</td></tr>
+<tr><td>حالت خرابی</td><td>چگونه ممکن است خراب شود؟ مثال: عدم ذوب و اتصال، خرابی کنترل دسترسی.</td></tr>
+<tr><td>S/O/D در FMEA</td><td>شدت، وقوع، شناسایی، هر یک ۱ تا ۱۰. D=10 یعنی تقریباً هرگز شناسایی نمی‌شود، یعنی بد است.</td></tr>
+<tr><td>RPN</td><td>عدد اولویت ریسک = S×O×D، از ۱ تا ۱۰۰۰. مثال 8×4×5=160.</td></tr>
+<tr><td>اقدامات Actions</td><td>اقداماتی که O یا D را کم می‌کنند. مثال: بررسی WPS، UT.</td></tr>
+<tr><td>PPE</td><td>تجهیزات حفاظت فردی. مثال: کلاه، دستکش، عینک. آخرین سطح سلسله‌مراتب کنترل‌ها.</td></tr>
+<tr><td>PDCA</td><td>چرخه بهبود: برنامه‌ریزی-اجرا-بررسی-اقدام.</td></tr>
+<tr><td>ALARP</td><td>تا حد معقول عملی پایین.</td></tr>
+<tr><td>WPS</td><td>مشخصات روش جوشکاری با پارامترها.</td></tr>
+<tr><td>VT / UT</td><td>بازرسی چشمی / آزمون فراصوتی.</td></tr>
+<tr><td>DOI</td><td>شناسه دیجیتال شیء، پیوند دائمی انتشار. مثال: 10.5281/zenodo.25642018.</td></tr>
+<tr><td>ORCID</td><td>شناسه باز پژوهشگر و مشارکت‌کننده. مثال: 0009-0009-2167-8236.</td></tr>
+<tr><td>GitHub Issue</td><td>ورودی عمومی بازخورد/وظیفه در مخزن.</td></tr>
+<tr><td>چک‌باکس‌های بازخورد</td><td>قابلیت‌های مهم را علامت بزنید، دکمه یک Issue ازپیش‌پرشده می‌فرستد.</td></tr>
+<tr><td>localStorage</td><td>ذخیره فقط در مرورگر شما. مرورگر دیگر = داده نیست. خروجی بگیرید!</td></tr></table></details>`;document.querySelector('main').appendChild(s)});</script>
