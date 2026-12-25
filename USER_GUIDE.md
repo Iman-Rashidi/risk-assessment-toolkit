@@ -296,3 +296,135 @@ Note: standards are copyrighted; only their concepts are summarised here in our 
 - امتیازها ذهنی‌اند و به کیفیت داده، تجربه و معیارها بستگی دارند. RPN یکسان می‌تواند ریسک‌های متفاوتی باشد؛ شدت بالا را همیشه جداگانه رسیدگی کنید.
 - برنامه داده‌ها را فقط محلی در مرورگر ذخیره می‌کند، مدیریت کاربر، مسیر ممیزی تغییرناپذیر و پشتیبان‌گیری خودکار ندارد. برای مستندات الزام‌آور از سیستم‌ها و فرایندهای تأیید شرکت استفاده کنید.
 - در خطر فوری: کار را متوقف کنید، محدوده را ایمن کنید، سرپرستان/متخصصان را مطلع کنید و رویه‌های اضطراری را دنبال کنید.
+
+
+---
+
+# Beginner Field-by-Field Examples, Numbers/Scales & Glossary (DE/EN/FA)
+
+## Deutsch
+
+### Feld für Feld: Genau das eintragen (Schweißen + Security)
+| Feld | Genau das eintragen | Schweiß-Beispiel | Security-Beispiel |
+|---|---|---|---|
+| Gefährdung (Hazard) | Quelle + Situation + wer betroffen ist. Nicht nur „Feuer“. | Funkenflug bei Heißarbeit nahe brennbaren Stoffen, Schweißer und Umgebung betroffen | Unbefugter Zutritt durch offenes Tor in der Nachtschicht |
+| Maßnahmen (Controls) | Konkrete Kontrollen nach Hierarchie, keine Floskeln wie „vorsichtig sein“. | Heißarbeitsfreigabe, brennbare Stoffe entfernen/abdecken, Brandwache 60 Min., Feuerlöscher bereit | Tor schließen/verriegeln, Zugangskontrolle, Beleuchtung prüfen, Rundgang dokumentieren |
+| Verantwortlich (Owner) | Eine Person/Rolle mit Frist. | Schweißaufsicht, bis Freitag | Security-Schichtleiter, sofort |
+| Frist (Due) | Datum, bis wann erledigt. | 2026-01-15 | Heute |
+| L 1–5 | Wie wahrscheinlich? Siehe Skala unten. | L=3 möglich | L=4 wahrscheinlich, wenn Tor oft offen |
+| S 1–5 | Wie schlimm im schlimmsten glaubwürdigen Fall? | S=4 Brand mit schwerer Verletzung möglich | S=3 Diebstahl/Sachschaden, Verletzung möglich |
+| Fishbone Wirkung | Ein klares Problem, kein Sammelthema. | Bindefehler in der Schweißnaht | Wiederholter unbefugter Zutritt |
+| 6M Ursachen | Je Feld 1–3 mögliche Ursachen, danach mit Nachweisen prüfen. | Mensch Technik; Maschine Strom; Material feuchte Elektrode; Methode WPS; Messung keine UT; Milieu Wind | Mensch Übergabe lückenhaft; Maschine Schloss defekt; Material Zaun beschädigt; Methode kein Rundgang; Messung Kamera blind; Milieu dunkel |
+| FMEA Fehlerart | Wie kann es versagen? Nicht die Ursache hierher. | Bindefehler | Zutrittskontrolle versagt |
+| FMEA Auswirkung | Folge für Mensch/Produkt/Anlage. | Festigkeit reduziert, Leckage möglich | Diebstahl, Sabotage, Personengefahr |
+| FMEA Ursache | Warum passiert es? | Zu geringe Wärmeeinbringung, WPS nicht eingehalten | Tor nicht verriegelt, keine Kontrolle |
+| FMEA S/O/D | Je 1–10, RPN=S×O×D. | S=8 O=4 D=5 RPN=160 | S=7 O=5 D=6 RPN=210 |
+| FMEA Maßnahmen | Was senkt O oder D? Verantwortlichen/Frist im Register ergänzen. | WPS prüfen, Vorwärmung, VT+UT | Schloss reparieren, Alarm/Kamera, Rundgang-Checkliste |
+
+**Typische Fehler:** zu allgemein („Gefahr“, „aufpassen“); Ursache und Auswirkung vertauschen; alles mit 3 bewerten; S zu niedrig, um grün zu werden; keine Frist/kein Verantwortlicher; PSA als einzige Maßnahme; nach Maßnahmen nicht neu bewerten; RPN allein entscheiden lassen (S≥9 immer behandeln).
+
+### Alle Zahlen/Skalen
+- **Likelihood L:** 1 selten (einmal in 10 Jahren), 2 unwahrscheinlich (einmal in 1–2 Jahren), 3 möglich (ein paar Mal pro Jahr), 4 wahrscheinlich (monatlich), 5 fast sicher (wöchentlich/täglich ohne Maßnahme).
+- **Severity S:** 1 vernachlässigbar/keine Verletzung, 2 gering/Erste Hilfe, 3 moderat/ärztliche Behandlung, 4 schwer/Ausfallzeit, 5 katastrophal/Todesfall oder mehrere Schwerverletzte.
+- **Risikowert = L×S (1–25):** 🟢 1–4 niedrig beobachten; 🟡 5–9 mittel geplante Maßnahmen mit Frist; 🟠 10–16 hoch Management-Maßnahme, Verantwortlicher, kurze Frist (Funkenflug 3×4=12); 🔴 17–25 extrem stoppen/eskalieren, erst reduzieren (ALARP), dann arbeiten.
+- **Restrisiko:** Nach Maßnahmen L/S neu schätzen. Funkenflug 3×4=12 → Freigabe+Brandwache+Entfernen brennbarer Stoffe → L=2 → 2×4=8. S bleibt meist gleich, außer Tätigkeit grundlegend geändert. Restrisiko muss akzeptabel und dokumentiert sein.
+- **FMEA S/O/D 1–10:** S Schwere 1 keine, 2–3 gering, 4–6 moderat, 7–8 hoch, 9 sehr hoch/Sicherheit-Recht, 10 gefährlich ohne Warnung. O Auftreten 1 fast unmöglich bis 10 fast unvermeidlich. D Entdeckung 1 fast sicher entdeckt bis 10 fast nie entdeckt (10 ist schlecht!). **RPN=S×O×D (1–1000)**, Prioritäts-Orientierung, keine gesetzliche Schwelle: 1–40 niedrig, 41–100 mittel, 101–200 hoch, über 200 sehr hoch/sofort handeln. **S≥9 immer handeln.** Bindefehler 8×4×5=160 → Maßnahmen → 8×2×3=48. Zutrittskontrolle 7×5×6=210 → Schloss/Alarm/Rundgang → 7×2×3=42. Gleiche RPN ≠ gleiches Risiko, Schwere zählt extra.
+
+### Von null auf hundert (15 Minuten)
+1. Sprache wählen. 2. Eine Tätigkeit wählen, z.B. Schweißen am Tor. 3. Gefährdung konkret schreiben. 4. L und S mit Skalen wählen, Matrix-Zelle klicken. 5. Maßnahmen nach Hierarchie schreiben, Verantwortlichen+Frist eintragen, Risiko hinzufügen. 6. Bei Ursachen Fishbone 6M ausfüllen. 7. Bei Fehlerart FMEA S/O/D bewerten, RPN ablesen, Maßnahmen eintragen. 8. Nach Maßnahmen Restrisiko/neue RPN schätzen. 9. CSV/PDF exportieren und an Folgeschicht übergeben. 10. Feedback senden: Welche Funktion fehlt?
+
+### Glossar & Beschriftungs-Audit (jeder Button/jedes Feld)
+| Begriff | Bedeutung + Beispiel |
+|---|---|
+| HSE | Health, Safety & Environment = Gesundheit, Arbeitssicherheit & Umwelt. HSE prüft Heißarbeit/Brandwache. |
+| QC | Quality Control = Qualitätskontrolle. QC prüft Schweißnaht mit VT/UT. |
+| Security | Schutz vor unbefugtem Zutritt, Diebstahl, Sabotage. Tor, Kamera, Rundgang. |
+| Dipl.-Ing. | Diplom-Ingenieur, Titel des Autors Iman Rashidi. |
+| NRW | Nordrhein-Westfalen, Bundesland von Essen. |
+| Score | Risikowert L×S 1–25, Farbe zeigt Band. |
+| ✕ Button | Zeile löschen, kein Papierkorb — vorher exportieren. |
+| Export CSV | CSV = Comma-Separated Values, Tabelle für Excel, Datei risk-register.csv. |
+| Export JSON | JSON = JavaScript Object Notation, strukturierte Daten für Software/Sicherung. |
+| Print/PDF | Druckansicht, als PDF speichern für Übergabe/Audit. |
+| 6M | Manpower, Machine, Material, Method, Measurement, Environment = Mensch, Maschine, Material, Methode, Messung, Milieu. |
+| FMEA | Failure Mode and Effects Analysis = Fehlerarten- und Auswirkungsanalyse. |
+| RPN | Risk Priority Number = Risikoprioritätszahl = S×O×D, 1–1000, Beispiel 160. |
+| S/O/D | Severity Schwere, Occurrence Auftreten, Detection Entdeckung, je 1–10, D=10 fast nie entdeckt. |
+| PPE/PSA | Personal Protective Equipment = Persönliche Schutzausrüstung, Helm/Handschuhe/Brille, letzte Hierarchiestufe. |
+| PDCA | Plan-Do-Check-Act = Planen-Tun-Prüfen-Handeln. |
+| ALARP | As Low As Reasonably Practicable = so niedrig wie vernünftigerweise möglich. |
+| WPS | Welding Procedure Specification = Schweißanweisung mit Parametern. |
+| VT/UT | Visual Testing Sichtprüfung / Ultrasonic Testing Ultraschallprüfung. |
+| DOI | Digital Object Identifier, dauerhafter Publikationslink, z.B. 10.5281/zenodo.25642018. |
+| ORCID | Open Researcher and Contributor ID, Forscher-ID, z.B. 0009-0009-2167-8236. |
+| GitHub Issue | Öffentlicher Feedback-/Aufgaben-Eintrag im Repository. |
+| Feedback-Checkboxen | Wichtige Funktionen ankreuzen, Button sendet vorbefülltes Issue. |
+| localStorage | Speicher nur in Ihrem Browser, anderer Browser = Daten nicht da. Exportieren! |
+
+## English
+
+### Field by field: exactly what to write (welding + security)
+| Field | Write exactly this | Welding example | Security example |
+|---|---|---|---|
+| Hazard | Source + situation + who is exposed. Not just “fire”. | Hot-work sparks near flammables, welder and area exposed | Unauthorised access through open gate on night shift |
+| Controls | Concrete controls by hierarchy, no “be careful”. | Hot-work permit, remove/cover flammables, 60-min fire watch, extinguisher ready | Close/lock gate, access control, check lighting, document patrols |
+| Owner | One person/role plus due date. | Welding supervisor, by Friday | Security shift leader, immediately |
+| Due | Date by which it must be done. | 2026-01-15 | Today |
+| L 1–5 | How likely? See scale below. | L=3 possible | L=4 likely if gate often open |
+| S 1–5 | Worst credible outcome? | S=4 fire with serious injury possible | S=3 theft/damage, injury possible |
+| Fishbone effect | One clear problem, not a broad topic. | Lack of fusion in weld seam | Repeated unauthorised access |
+| 6M causes | 1–3 possible causes per field, verify with evidence. | Manpower technique; Machine current; Material damp electrode; Method WPS; Measurement no UT; Environment wind | Manpower handover gap; Machine lock defect; Material fence damage; Method no patrol; Measurement camera blind spot; Environment darkness |
+| FMEA failure mode | How can it fail? Not the cause here. | Lack of fusion | Access control fails |
+| FMEA effect | Consequence for people/product/plant. | Reduced strength, possible leak | Theft, sabotage, danger to people |
+| FMEA cause | Why does it happen? | Heat input too low, WPS not followed | Gate not locked, no checks |
+| FMEA S/O/D | Each 1–10, RPN=S×O×D. | S=8 O=4 D=5 RPN=160 | S=7 O=5 D=6 RPN=210 |
+| FMEA actions | What reduces O or D? Add owner/due date in register. | Verify WPS, preheat, VT+UT | Repair lock, alarm/camera, patrol checklist |
+
+**Common mistakes:** too vague (“danger”, “be careful”); mixing up cause and effect; scoring everything 3; lowering S to turn green; no owner/due date; PPE as only control; not re-scoring after actions; deciding by RPN alone (always act on S≥9).
+
+### All numbers/scales
+- **Likelihood L:** 1 rare (once in 10 years), 2 unlikely (once in 1–2 years), 3 possible (a few times a year), 4 likely (monthly), 5 almost certain (weekly/daily without controls).
+- **Severity S:** 1 negligible/no injury, 2 minor/first aid, 3 moderate/medical treatment, 4 major/lost-time, 5 catastrophic/fatal or multiple serious injuries.
+- **Risk score = L×S (1–25):** 🟢 1–4 low monitor; 🟡 5–9 medium planned actions; 🟠 10–16 high management action (hot-work sparks 3×4=12); 🔴 17–25 extreme stop/escalate, reduce first (ALARP).
+- **Residual risk:** re-score after controls, 3×4=12 → 2×4=8. S usually stays unless task fundamentally changes. Must be acceptable and documented.
+- **FMEA S/O/D 1–10:** S 1 none to 10 hazardous without warning; O 1 almost impossible to 10 almost inevitable; D 1 almost certain detection to 10 almost never detected (10 is bad!). **RPN=S×O×D (1–1000)**, priority guide not legal threshold: 1–40 low, 41–100 medium, 101–200 high, over 200 very high/act now. **Always act on S≥9.** Lack of fusion 160→48, access control 210→42. Equal RPN ≠ equal danger.
+
+### Zero to hundred (15 minutes)
+1. Choose language. 2. Pick one task. 3. Write hazard concretely. 4. Choose L/S, click matrix cell. 5. Controls by hierarchy, owner+due date, add risk. 6. Fishbone 6M for causes. 7. FMEA S/O/D, RPN, actions. 8. Residual risk/new RPN. 9. Export CSV/PDF, hand over. 10. Send feedback.
+
+### Glossary & label audit (every button/field)
+HSE = Health, Safety & Environment. QC = Quality Control. Security = protection against unauthorised access/theft/sabotage. Dipl.-Ing. = German graduate engineer title. NRW = North Rhine-Westphalia. Score = L×S 1–25. ✕ = delete row, no recycle bin. Export CSV = Comma-Separated Values for Excel. Export JSON = JavaScript Object Notation for software/backup. Print/PDF = save print view as PDF. 6M = Manpower, Machine, Material, Method, Measurement, Environment. FMEA = Failure Mode and Effects Analysis. RPN = Risk Priority Number = S×O×D 1–1000. S/O/D = Severity/Occurrence/Detection 1–10, D=10 almost never detected. PPE = Personal Protective Equipment, last hierarchy level. PDCA = Plan-Do-Check-Act. ALARP = As Low As Reasonably Practicable. WPS = Welding Procedure Specification. VT/UT = Visual/Ultrasonic Testing. DOI = Digital Object Identifier, permanent publication link, e.g. 10.5281/zenodo.25642018. ORCID = Open Researcher and Contributor ID, e.g. 0009-0009-2167-8236. GitHub Issue = public feedback/task entry. Feedback checkboxes = tick features, button sends pre-filled issue. localStorage = browser-only storage, export your data.
+
+## فارسی
+
+### فیلدبه‌فیلد: دقیقاً چه بنویسید (جوشکاری + امنیت)
+| فیلد | دقیقاً این را بنویسید | مثال جوشکاری | مثال امنیت |
+|---|---|---|---|
+| خطر | منبع + وضعیت + چه کسی در معرض است. فقط «آتش» کافی نیست. | جرقه کار گرم نزدیک مواد قابل اشتعال، جوشکار و محدوده در معرض‌اند | دسترسی غیرمجاز از دروازه باز در شیفت شب |
+| اقدامات کنترلی | کنترل‌های مشخص بر اساس سلسله‌مراتب، نه «مراقب باشید». | مجوز کار گرم، حذف/پوشاندن مواد قابل اشتعال، نگهبانی آتش ۶۰ دقیقه، کپسول آماده | بستن/قفل‌کردن دروازه، کنترل دسترسی، بررسی روشنایی، ثبت گشت‌ها |
+| مسئول | یک شخص/نقش همراه مهلت. | سرپرست جوشکاری، تا جمعه | سرشیفت امنیت، فوری |
+| مهلت | تاریخی که تا آن باید انجام شود. | 2026-01-15 | امروز |
+| L از ۱ تا ۵ | چقدر محتمل؟ مقیاس زیر را ببینید. | L=3 ممکن | L=4 محتمل اگر دروازه اغلب باز است |
+| S از ۱ تا ۵ | بدترین پیامد باورپذیر؟ | S=4 آتش با آسیب جدی ممکن | S=3 سرقت/خسارت، آسیب ممکن |
+| اثر استخوان ماهی | یک مسئله روشن، نه موضوع کلی. | عدم ذوب و اتصال در درز جوش | دسترسی غیرمجاز تکراری |
+| علت‌های 6M | در هر فیلد ۱ تا ۳ علت احتمالی، با شواهد بررسی کنید. | نیروی انسانی تکنیک؛ ماشین جریان؛ مواد الکترود مرطوب؛ روش WPS؛ اندازه‌گیری نبود UT؛ محیط باد | نیروی انسانی خلأ تحویل؛ ماشین نقص قفل؛ مواد آسیب حصار؛ روش نبود گشت؛ اندازه‌گیری نقطه کور دوربین؛ محیط تاریکی |
+| حالت خرابی FMEA | چگونه ممکن است خراب شود؟ علت را اینجا ننویسید. | عدم ذوب و اتصال | خرابی کنترل دسترسی |
+| اثر FMEA | پیامد برای انسان/محصول/تأسیسات. | کاهش استحکام، نشت ممکن | سرقت، خرابکاری، خطر برای افراد |
+| علت FMEA | چرا اتفاق می‌افتد؟ | حرارت ورودی کم، عدم رعایت WPS | قفل‌نبودن دروازه، نبود کنترل |
+| S/O/D در FMEA | هر یک ۱ تا ۱۰، RPN=S×O×D. | S=8 O=4 D=5 RPN=160 | S=7 O=5 D=6 RPN=210 |
+| اقدامات FMEA | چه چیزی O یا D را کم می‌کند؟ مسئول/مهلت را در ثبت ریسک اضافه کنید. | بررسی WPS، پیش‌گرمایش، VT+UT | تعمیر قفل، هشدار/دوربین، چک‌لیست گشت |
+
+**اشتباه‌های رایج:** خیلی کلی («خطر»، «مراقب باشید»)؛ جابه‌جا کردن علت و اثر؛ امتیاز ۳ به همه؛ کم‌کردن S برای سبز شدن؛ نبود مسئول/مهلت؛ فقط تجهیزات حفاظت فردی؛ ارزیابی‌نکردن دوباره پس از اقدامات؛ تصمیم فقط بر اساس RPN (S≥9 همیشه نیازمند اقدام است).
+
+### همه اعداد/مقیاس‌ها
+- **احتمال L:** ۱ نادر (یک بار در ۱۰ سال)، ۲ بعید (یک بار در ۱ تا ۲ سال)، ۳ ممکن (چند بار در سال)، ۴ محتمل (ماهانه)، ۵ تقریباً قطعی (هفتگی/روزانه بدون کنترل).
+- **شدت S:** ۱ ناچیز/بدون آسیب، ۲ کم/کمک‌های اولیه، ۳ متوسط/درمان پزشکی، ۴ زیاد/ازکارافتادگی، ۵ فاجعه‌بار/مرگ یا چند آسیب جدی.
+- **امتیاز ریسک = L×S (۱ تا ۲۵):** 🟢 ۱ تا ۴ کم پایش؛ 🟡 ۵ تا ۹ متوسط اقدامات برنامه‌ریزی‌شده؛ 🟠 ۱۰ تا ۱۶ زیاد اقدام مدیریتی (جرقه کار گرم 3×4=12)؛ 🔴 ۱۷ تا ۲۵ بسیار زیاد توقف/ارجاع، اول کاهش دهید (ALARP).
+- **ریسک باقی‌مانده:** پس از اقدامات دوباره امتیاز دهید، 3×4=12 ← 2×4=8. S معمولاً ثابت می‌ماند مگر فعالیت اساساً تغییر کند. باید قابل قبول و مستند باشد.
+- **FMEA S/O/D از ۱ تا ۱۰:** S از ۱ هیچ تا ۱۰ خطرناک بدون هشدار؛ O از ۱ تقریباً غیرممکن تا ۱۰ تقریباً قطعی؛ D از ۱ شناسایی تقریباً قطعی تا ۱۰ تقریباً هرگز شناسایی نمی‌شود (۱۰ بد است!). **RPN=S×O×D (۱ تا ۱۰۰۰)**، راهنمای اولویت نه آستانه قانونی: ۱ تا ۴۰ کم، ۴۱ تا ۱۰۰ متوسط، ۱۰۱ تا ۲۰۰ زیاد، بالای ۲۰۰ بسیار زیاد/اقدام فوری. **S≥9 همیشه نیازمند اقدام است.** عدم ذوب و اتصال 160←48، کنترل دسترسی 210←42. RPN برابر یعنی خطر برابر نیست.
+
+### از صفر تا صد (۱۵ دقیقه)
+۱. زبان را انتخاب کنید. ۲. یک فعالیت انتخاب کنید. ۳. خطر را مشخص بنویسید. ۴. L/S را انتخاب و روی خانه ماتریس کلیک کنید. ۵. اقدامات بر اساس سلسله‌مراتب، مسئول+مهلت، ثبت ریسک. ۶. استخوان ماهی 6M برای علت‌ها. ۷. FMEA S/O/D، RPN، اقدامات. ۸. ریسک باقی‌مانده/RPN جدید. ۹. خروجی CSV/PDF و تحویل. ۱۰. بازخورد بفرستید.
+
+### واژه‌نامه و برچسب‌ها (هر دکمه/فیلد)
+HSE = بهداشت، ایمنی و محیط زیست. QC = کنترل کیفیت. Security = امنیت/حفاظت در برابر دسترسی غیرمجاز، سرقت، خرابکاری. Dipl.-Ing. = عنوان مهندس فارغ‌التحصیل آلمانی. NRW = نوردراین-وستفالن. Score = امتیاز L×S از ۱ تا ۲۵. ✕ = حذف ردیف، سطل بازیافت ندارد. Export CSV = مقادیر جداشده با ویرگول برای Excel. Export JSON = داده ساخت‌یافته برای نرم‌افزار/پشتیبان‌گیری. چاپ/PDF = ذخیره نمای چاپ به‌صورت PDF. 6M = نیروی انسانی، ماشین، مواد، روش، اندازه‌گیری، محیط. FMEA = تحلیل حالت خرابی و اثرهای آن. RPN = عدد اولویت ریسک = S×O×D از ۱ تا ۱۰۰۰. S/O/D = شدت/وقوع/شناسایی ۱ تا ۱۰، D=10 تقریباً هرگز شناسایی نمی‌شود. PPE = تجهیزات حفاظت فردی، آخرین سطح سلسله‌مراتب. PDCA = برنامه‌ریزی-اجرا-بررسی-اقدام. ALARP = تا حد معقول عملی پایین. WPS = مشخصات روش جوشکاری. VT/UT = بازرسی چشمی/آزمون فراصوتی. DOI = شناسه دیجیتال شیء، پیوند دائمی انتشار، مثلاً 10.5281/zenodo.25642018. ORCID = شناسه باز پژوهشگر و مشارکت‌کننده، مثلاً 0009-0009-2167-8236. GitHub Issue = ورودی عمومی بازخورد/وظیفه. چک‌باکس‌های بازخورد = قابلیت‌ها را علامت بزنید، دکمه Issue ازپیش‌پرشده می‌فرستد. localStorage = ذخیره فقط در مرورگر، خروجی بگیرید.
