@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Assessment Toolkit — Iman Rashidi, Dipl.-Ing. | HSE Security QC</title>
+<meta name="description" content="Free trilingual DE/EN/FA risk assessment web app by Iman Rashidi: risk register, 5x5 matrix, Fishbone Ishikawa 6M, FMEA RPN calculator, export and print.">
+<meta property="og:title" content="Risk Assessment Toolkit — Iman Rashidi">
+<meta property="og:description" content="Risk register, 5×5 matrix, Fishbone 6M and FMEA RPN calculator in DE/EN/FA. Feedback welcome!">
+<meta property="og:image" content="promo.svg">
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+header{background:linear-gradient(135deg,#0b3b5e,#0e7490);padding:28px 20px}
+main{max-width:1100px;margin:auto;padding:20px}
+section{background:#fff;color:#17202a;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 8px 30px #0005}
+input,select,textarea{padding:9px;margin:4px;border:1px solid #94a3b8;border-radius:8px}
+button{background:#0e7490;color:#fff;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;margin:4px}
+button:hover{background:#155e75} table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #cbd5e1;padding:7px;text-align:left}
+.matrix{display:grid;grid-template-columns:repeat(5,64px);gap:5px}.cell{height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;color:#111}
+.low{background:#86efac}.med{background:#fde68a}.high{background:#fdba74}.ext{background:#fca5a5}.badge{padding:3px 9px;border-radius:99px;font-weight:700;color:#111}
+a{color:#67e8f9}section a{color:#0369a1}.lang button{background:#fff;color:#0b3b5e;font-weight:700}
+@media print{header .lang,button{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>🛡️ Risk Assessment Toolkit</h1>
+<p><strong>Iman Rashidi, Dipl.-Ing.</strong> | Independent Researcher &amp; Technical Author | HSE Security QC Project Management | Essen, NRW</p>
+<p data-i18n="goal">Goal: build practical trilingual risk assessment software. Your feedback and suggestions are welcome!</p>
+<div class="lang"><button onclick="setLang('de')">Deutsch</button><button onclick="setLang('en')">English</button><button onclick="setLang('fa')">فارسی</button></div>
+<p><a href="https://iman-rashidi.github.io/">Website</a> · <a href="https://orcid.org/0009-0009-2167-8236">ORCID</a> · <a href="https://www.linkedin.com/in/dipl-ing-iman-rashidi/">LinkedIn</a> · <a href="https://github.com/Iman-Rashidi/risk-assessment-toolkit">GitHub</a></p>
+</header>
+<main>
+<section>
+<h2 data-i18n="register">Risk Register</h2>
+<input id="hazard" placeholder="Hazard / Gefährdung / خطر" size="34">
+<input id="controls" placeholder="Controls / Maßnahmen / اقدامات" size="30">
+<input id="owner" placeholder="Owner / Verantwortlich / مسئول">
+<label>L <input id="L" type="number" min="1" max="5" value="3" style="width:55px"></label>
+<label>S <input id="S" type="number" min="1" max="5" value="4" style="width:55px"></label>
+<input id="due" type="date">
+<button onclick="addRisk()" data-i18n="add">Add risk</button>
+<button onclick="exportCSV()">Export CSV</button><button onclick="exportJSON()">Export JSON</button><button onclick="window.print()" data-i18n="print">Print / PDF</button>
+<table><thead><tr><th>#</th><th>Hazard</th><th>Controls</th><th>Owner</th><th>L×S</th><th>Score</th><th>Due</th><th></th></tr></thead><tbody id="risks"></tbody></table>
+</section>
+<section>
+<h2 data-i18n="matrix">5×5 Risk Matrix — click a cell</h2>
+<div class="matrix" id="matrix"></div><p id="matrixOut"></p>
+</section>
+<section>
+<h2>Fishbone / Ishikawa 6M</h2>
+<input id="effect" value="Lack of fusion / Bindefehler" size="40" oninput="drawFish()">
+<div id="fishInputs"></div>
+<svg id="fish" viewBox="0 0 900 360" width="100%" role="img" aria-label="Fishbone diagram"></svg>
+</section>
+<section>
+<h2 data-i18n="fmea">FMEA RPN Calculator</h2>
+<input id="fm" placeholder="Failure mode" value="Lack of fusion">
+<input id="fe" placeholder="Effect" value="Reduced strength">
+<input id="fc" placeholder="Cause" value="Low heat input">
+<label>S <input id="fs" type="number" min="1" max="10" value="8" style="width:55px" oninput="calcRPN()"></label>
+<label>O <input id="fo" type="number" min="1" max="10" value="4" style="width:55px" oninput="calcRPN()"></label>
+<label>D <input id="fd" type="number" min="1" max="10" value="5" style="width:55px" oninput="calcRPN()"></label>
+<strong>RPN = <span id="rpn">160</span></strong>
+<input id="fa" placeholder="Actions" value="WPS check, VT + UT" size="28">
+<button onclick="addFMEA()" data-i18n="addF">Add FMEA row</button>
+<table><thead><tr><th>Failure mode</th><th>Effect</th><th>Cause</th><th>S</th><th>O</th><th>D</th><th>RPN</th><th>Actions</th><th></th></tr></thead><tbody id="fmeas"></tbody></table>
+</section>
+<section>
+<h2 data-i18n="poll">Contributors: which features are most important to you?</h2>
+<div id="poll"></div>
+<textarea id="idea" rows="3" cols="70" placeholder="Your idea / Ihre Idee / ایده شما"></textarea><br>
+<button onclick="sendFeedback()" data-i18n="send">Send feedback via GitHub Issue</button>
+</section>
+</main>
+<script>
+const T={de:{goal:'Ziel: eine praxistaugliche dreisprachige Software zur Risikobeurteilung aufbauen. Feedback und Vorschläge sind willkommen!',register:'Risikoregister',add:'Risiko hinzufügen',print:'Drucken / PDF',matrix:'5×5-Risikomatrix — Zelle anklicken',fmea:'FMEA-RPN-Rechner',addF:'FMEA-Zeile hinzufügen',poll:'Mitwirkende: Welche Funktionen sind Ihnen am wichtigsten?',send:'Feedback als GitHub-Issue senden'},
+en:{goal:'Goal: build practical trilingual risk assessment software. Your feedback and suggestions are welcome!',register:'Risk Register',add:'Add risk',print:'Print / PDF',matrix:'5×5 Risk Matrix — click a cell',fmea:'FMEA RPN Calculator',addF:'Add FMEA row',poll:'Contributors: which features are most important to you?',send:'Send feedback via GitHub Issue'},
+fa:{goal:'هدف: ساخت نرم‌افزار کاربردی و سه‌زبانه ارزیابی ریسک. بازخورد و پیشنهادهای شما خوش‌آمد است!',register:'ثبت ریسک',add:'افزودن ریسک',print:'چاپ / PDF',matrix:'ماتریس ریسک ۵×۵ — روی یک خانه کلیک کنید',fmea:'ماشین‌حساب RPN در FMEA',addF:'افزودن ردیف FMEA',poll:'مشارکت‌کنندگان: کدام قابلیت‌ها برای شما مهم‌تر است؟',send:'ارسال بازخورد از طریق GitHub Issue'}};
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=(l=='fa'?'rtl':'ltr');document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T[l][e.dataset.i18n]);localStorage.lang=l}
+let risks=JSON.parse(localStorage.risks||'[{"hazard":"Hot-work sparks near flammables","controls":"Permit, fire watch","owner":"HSE","L":3,"S":4,"due":""}]');
+let fmeas=JSON.parse(localStorage.fmeas||'[{"m":"Lack of fusion","e":"Reduced strength","c":"Low heat input","s":8,"o":4,"d":5,"a":"WPS check, VT + UT"}]');
+const cls=v=>v>=17?'ext':v>=10?'high':v>=5?'med':'low';
+function save(){localStorage.risks=JSON.stringify(risks);localStorage.fmeas=JSON.stringify(fmeas)}
+function render(){risksEl=document.getElementById('risks');risksEl.innerHTML=risks.map((r,i)=>`<tr><td>${i+1}</td><td>${r.hazard}</td><td>${r.controls}</td><td>${r.owner}</td><td>${r.L}×${r.S}</td><td><span class="badge ${cls(r.L*r.S)}">${r.L*r.S}</span></td><td>${r.due}</td><td><button onclick="risks.splice(${i},1);save();render()">✕</button></td></tr>`).join('');
+document.getElementById('fmeas').innerHTML=fmeas.map((r,i)=>`<tr><td>${r.m}</td><td>${r.e}</td><td>${r.c}</td><td>${r.s}</td><td>${r.o}</td><td>${r.d}</td><td><span class="badge ${cls(Math.min(25,Math.ceil(r.s*r.o*r.d/40)))}">${r.s*r.o*r.d}</span></td><td>${r.a}</td><td><button onclick="fmeas.splice(${i},1);save();render()">✕</button></td></tr>`).join('')}
+function addRisk(){if(!hazard.value)return alert('Hazard?');risks.push({hazard:hazard.value,controls:controls.value,owner:owner.value,L:+L.value,S:+S.value,due:due.value});save();render()}
+const mx=document.getElementById('matrix');for(let l=5;l>=1;l--)for(let s=1;s<=5;s++){let d=document.createElement('div');d.className='cell '+cls(l*s);d.textContent=l*s;d.title='L='+l+' S='+s;d.onclick=()=>{L.value=l;S.value=s;matrixOut.textContent='L='+l+' × S='+s+' = '+(l*s)};mx.appendChild(d)}
+const cats=['Manpower / Mensch / نیروی انسانی','Machine / Maschine / ماشین','Material / مواد','Method / Methode / روش','Measurement / Messung / اندازه‌گیری','Environment / Milieu / محیط'];
+fishInputs.innerHTML=cats.map((c,i)=>`<input id="cat${i}" placeholder="${c}" oninput="drawFish()">`).join('');
+function drawFish(){let y=[40,110,180,40,110,180],x=[80,240,400,80,240,400];fish.innerHTML='<line x1="60" y1="300" x2="720" y2="300" stroke="#0e7490" stroke-width="5"/><polygon points="720,255 890,300 720,345" fill="#0e7490"/><text x="735" y="295" fill="white" font-weight="bold">EFFECT</text><text x="735" y="318" fill="white" font-size="13">'+effect.value.slice(0,26)+'</text>'+cats.map((c,i)=>{let top=i<3;let yy=top?y[i]:y[i]+170;let xx=x[i];return `<line x1="${xx+150}" y1="300" x2="${xx}" y2="${yy+30}" stroke="#334155" stroke-width="3"/><rect x="${xx-70}" y="${yy}" width="190" height="52" rx="9" fill="#e0f2fe" stroke="#0369a1"/><text x="${xx-60}" y="${yy+20}" font-size="12" font-weight="bold">${c.split('/')[0]}</text><text x="${xx-60}" y="${yy+40}" font-size="12">${(document.getElementById('cat'+i).value||'').slice(0,28)}</text>`}).join('')}
+function calcRPN(){rpn.textContent=fs.value*fo.value*fd.value}
+function addFMEA(){fmeas.push({m:fm.value,e:fe.value,c:fc.value,s:+fs.value,o:+fo.value,d:+fd.value,a:fa.value});save();render()}
+function download(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportCSV(){download('risk-register.csv','Hazard,Controls,Owner,L,S,Score,Due\n'+risks.map(r=>[r.hazard,r.controls,r.owner,r.L,r.S,r.L*r.S,r.due].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv')}
+function exportJSON(){download('risk-assessment.json',JSON.stringify({risks,fmeas},null,2),'application/json')}
+const features=['Guided hazard identification','Automatic matrix/FMEA scoring','Action tracking & reminders','Shift-handover reports','DE/EN/FA interface','Template library','PDF/CSV export','Mobile/offline use','Photo attachments','Audit trail'];
+poll.innerHTML=features.map(f=>`<label style="display:block"><input type="checkbox" class="feat" value="${f}"> ${f}</label>`).join('');
+function sendFeedback(){let sel=[...document.querySelectorAll('.feat:checked')].map(e=>e.value);let body='Most important features:\n- '+sel.join('\n- ')+'\n\nIdea:\n'+idea.value;window.open('https://github.com/Iman-Rashidi/risk-assessment-toolkit/issues/new?title='+encodeURIComponent('Feature feedback / Funktions-Feedback')+'&body='+encodeURIComponent(body),'_blank')}
+render();drawFish();calcRPN();setLang(localStorage.lang||'de');
+</script>
+</body>
+</html>
