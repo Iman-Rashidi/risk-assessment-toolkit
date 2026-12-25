@@ -67,6 +67,13 @@ Contributions, corrections and translations are welcome — see [CONTRIBUTING.md
 
 **DE:** Ziel dieses Projekts ist der Aufbau einer praxistauglichen, dreisprachigen **Software zur Risikobeurteilung** für HSE, Security, Qualitätskontrolle (QC), Projektmanagement und Schichtübergaben. Diese Vorlagen sind die Grundlage. Geplant sind: geführte Gefährdungsermittlung, automatische Risikobewertung (5×5-Matrix und FMEA-RPN), Fishbone-/Ishikawa-6M-Ursachenanalyse, Maßnahmenverfolgung mit Verantwortlichen und Fristen, Schichtübergabe-Berichte, DE-/EN-/FA-Oberfläche, Vorlagenbibliothek, PDF-/CSV-Export und auditfeste Dokumentation.
 
+
+## Live App & User Guide / Live-App & Benutzerhandbuch / برنامه زنده و راهنمای کاربر
+
+- ▶️ **Live app:** https://iman-rashidi.github.io/risk-assessment-toolkit/
+- 📖 **User Guide (DE/EN/FA, step by step with examples & safety disclaimer):** [USER_GUIDE.md](USER_GUIDE.md)
+- 🎬 **Promo video:** https://iman-rashidi.github.io/risk-assessment-toolkit/promo-video.svg
+
 **FA:** هدف این پروژه ساخت یک **نرم‌افزار کاربردی و سه‌زبانه ارزیابی ریسک** برای HSE، امنیت، کنترل کیفیت (QC)، مدیریت پروژه و تحویل شیفت است. این قالب‌ها پایه کار هستند. قابلیت‌های برنامه‌ریزی‌شده: شناسایی هدایت‌شده خطرات، امتیازدهی خودکار ریسک (ماتریس ۵×۵ و RPN در FMEA)، تحلیل علت با نمودار استخوان ماهی/ایشیکاوا 6M، پیگیری اقدامات با مسئول و مهلت، گزارش تحویل شیفت، رابط آلمانی/انگلیسی/فارسی، کتابخانه قالب‌ها، خروجی PDF/CSV و مستندات آماده ممیزی.
 
 ## Feedback & Suggestions / Feedback & Vorschläge / بازخورد و پیشنهاد
