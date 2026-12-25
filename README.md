@@ -60,4 +60,17 @@ RPN = Severity (S) × Occurrence (O) × Detection (D), each 1–10. Example: lac
 
 Contributions, corrections and translations are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). / Beiträge, Korrekturen und Übersetzungen sind willkommen. / مشارکت، اصلاح و ترجمه خوش‌آمد است.
 
+
+## Project Goal: Build Risk Assessment Software / Projektziel / هدف پروژه
+
+**EN:** The goal of this project is to build practical, trilingual **risk assessment software** for HSE, security, quality control (QC), project management and shift handover. These templates are the foundation. Planned features: guided hazard identification, automatic risk scoring (5×5 matrix and FMEA RPN), Fishbone/Ishikawa 6M cause analysis, action tracking with owners and due dates, shift-handover reports, DE/EN/FA interface, template library, PDF/CSV export and audit-ready documentation.
+
+**DE:** Ziel dieses Projekts ist der Aufbau einer praxistauglichen, dreisprachigen **Software zur Risikobeurteilung** für HSE, Security, Qualitätskontrolle (QC), Projektmanagement und Schichtübergaben. Diese Vorlagen sind die Grundlage. Geplant sind: geführte Gefährdungsermittlung, automatische Risikobewertung (5×5-Matrix und FMEA-RPN), Fishbone-/Ishikawa-6M-Ursachenanalyse, Maßnahmenverfolgung mit Verantwortlichen und Fristen, Schichtübergabe-Berichte, DE-/EN-/FA-Oberfläche, Vorlagenbibliothek, PDF-/CSV-Export und auditfeste Dokumentation.
+
+**FA:** هدف این پروژه ساخت یک **نرم‌افزار کاربردی و سه‌زبانه ارزیابی ریسک** برای HSE، امنیت، کنترل کیفیت (QC)، مدیریت پروژه و تحویل شیفت است. این قالب‌ها پایه کار هستند. قابلیت‌های برنامه‌ریزی‌شده: شناسایی هدایت‌شده خطرات، امتیازدهی خودکار ریسک (ماتریس ۵×۵ و RPN در FMEA)، تحلیل علت با نمودار استخوان ماهی/ایشیکاوا 6M، پیگیری اقدامات با مسئول و مهلت، گزارش تحویل شیفت، رابط آلمانی/انگلیسی/فارسی، کتابخانه قالب‌ها، خروجی PDF/CSV و مستندات آماده ممیزی.
+
+## Feedback & Suggestions / Feedback & Vorschläge / بازخورد و پیشنهاد
+
+Your feedback and suggestions are warmly invited: open an **Issue** with feature ideas, corrections, translations or real-world HSE/QC/security use cases, or send a **Pull Request**. What would help your daily work most? / Ihr Feedback und Ihre Vorschläge sind herzlich willkommen: Eröffnen Sie ein **Issue** mit Funktionsideen, Korrekturen, Übersetzungen oder Praxisbeispielen aus HSE/QC/Security oder senden Sie einen **Pull Request**. Was würde Ihnen im Arbeitsalltag am meisten helfen? / بازخورد و پیشنهادهای شما صمیمانه خوش‌آمد است: برای ایده قابلیت، اصلاح، ترجمه یا نمونه‌های واقعی HSE/QC/امنیت یک **Issue** باز کنید یا **Pull Request** بفرستید. چه چیزی بیشترین کمک را در کار روزانه شما می‌کند؟
+
 **Keywords:** risk assessment, Risikobeurteilung, HSE, security, quality control, QC, FMEA, Ishikawa, fishbone, 6M, welding quality, shift handover, project management, Iman Rashidi
