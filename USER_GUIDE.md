@@ -428,3 +428,56 @@ HSE = Health, Safety & Environment. QC = Quality Control. Security = protection 
 
 ### واژه‌نامه و برچسب‌ها (هر دکمه/فیلد)
 HSE = بهداشت، ایمنی و محیط زیست. QC = کنترل کیفیت. Security = امنیت/حفاظت در برابر دسترسی غیرمجاز، سرقت، خرابکاری. Dipl.-Ing. = عنوان مهندس فارغ‌التحصیل آلمانی. NRW = نوردراین-وستفالن. Score = امتیاز L×S از ۱ تا ۲۵. ✕ = حذف ردیف، سطل بازیافت ندارد. Export CSV = مقادیر جداشده با ویرگول برای Excel. Export JSON = داده ساخت‌یافته برای نرم‌افزار/پشتیبان‌گیری. چاپ/PDF = ذخیره نمای چاپ به‌صورت PDF. 6M = نیروی انسانی، ماشین، مواد، روش، اندازه‌گیری، محیط. FMEA = تحلیل حالت خرابی و اثرهای آن. RPN = عدد اولویت ریسک = S×O×D از ۱ تا ۱۰۰۰. S/O/D = شدت/وقوع/شناسایی ۱ تا ۱۰، D=10 تقریباً هرگز شناسایی نمی‌شود. PPE = تجهیزات حفاظت فردی، آخرین سطح سلسله‌مراتب. PDCA = برنامه‌ریزی-اجرا-بررسی-اقدام. ALARP = تا حد معقول عملی پایین. WPS = مشخصات روش جوشکاری. VT/UT = بازرسی چشمی/آزمون فراصوتی. DOI = شناسه دیجیتال شیء، پیوند دائمی انتشار، مثلاً 10.5281/zenodo.25642018. ORCID = شناسه باز پژوهشگر و مشارکت‌کننده، مثلاً 0009-0009-2167-8236. GitHub Issue = ورودی عمومی بازخورد/وظیفه. چک‌باکس‌های بازخورد = قابلیت‌ها را علامت بزنید، دکمه Issue ازپیش‌پرشده می‌فرستد. localStorage = ذخیره فقط در مرورگر، خروجی بگیرید.
+
+
+---
+
+# Hazard Library, Form Wizard & Interactive Checklists (DE/EN/FA)
+
+## Deutsch
+
+### Gefährdungs-Bibliothek & Formular-Assistent (oben in der App)
+1. **Arbeitsplatz/Tätigkeit wählen:** Alle, Arbeitsplatz, Security, Schweißen, Chemisch, Elektrisch, Brand, Absturz, Ergonomie oder Psychosozial.
+2. **Ja/Nein-Fragen beantworten:** Haken = Ja, diese Gefährdung trifft zu. Jede Frage zeigt Gefährdung, Folge, Maßnahmen, L, S, Risikowert und FMEA-RPN.
+3. **Auto-Ausfüllen klicken:** Alle Ja-Gefährdungen werden automatisch in Risikoregister + FMEA übernommen, erstes Beispiel füllt die Formularfelder. Alles bleibt editierbar — Verantwortlichen und Frist ergänzen, Werte an Ihre Situation anpassen.
+4. **Bibliothek per Klick:** Einzelne Gefährdung anklicken, Formular wird gefüllt, dann prüfen/anpassen und „Risiko hinzufügen“.
+5. **Export:** CSV/JSON/PDF-Buttons im Assistenten oder Register.
+
+| Kategorie | Leitfrage | Beispiel-Gefährdung | Folge | Maßnahmen | L×S | RPN |
+|---|---|---|---|---|---:|---:|
+| Arbeitsplatz | Wege/Ordnung/Beleuchtung unsicher? | Stolpern, blockierte Wege | Sturz, Fluchtweg blockiert | Wege frei/markieren, Licht reparieren | 3×3=9 | 6×5×4=120 |
+| Security | Unbefugter Zutritt, offene Tore, Kamera-Blindbereiche? | Zutritt durch offenes Tor | Diebstahl, Sabotage, Personengefahr | Verriegeln, Zugangskontrolle, Kamera/Alarm, Rundgang | 4×3=12 | 7×5×6=210 |
+| Schweißen | Heißarbeit, Funken, Rauch? | Funkenflug, Rauch, Bindefehler | Brand, Verbrennung, Festigkeitsverlust | Freigabe, Brandwache, Absaugung, WPS, VT/UT | 3×4=12 | 8×4×5=160 |
+| Chemisch | Gefahrstoffe, SDS vorhanden? | Exposition/Leckage | Verätzung, Vergiftung, Umwelt | SDS, Kennzeichnung, Auffangwanne, Belüftung, PSA | 2×4=8 | 8×3×4=96 |
+| Elektrisch | Beschädigte Kabel, fehlende Abschaltung? | Elektrischer Schlag | Schwere Verletzung, Tod, Brand | LOTO, Kabel ersetzen, Elektrofachkraft | 2×5=10 | 9×3×4=108 |
+| Brand | Brandlasten, Zündquellen, Fluchtwege? | Brand, Fluchtweg blockiert | Rauchvergiftung, Tod | Brandlasten senken, Fluchtwege frei, Löscher/Alarm prüfen | 3×5=15 | 9×3×3=81 |
+| Absturz | Arbeit in Höhe ohne Sicherung? | Absturz Leiter/Gerüst/Dach | Schwere Verletzung, Tod | Gerüst/Bühne, Geländer, Gurt+Anschlagpunkt | 3×5=15 | 9×4×4=144 |
+| Ergonomie | Schweres Heben, Zwangshaltung, Wiederholung? | Muskel-Skelett-Belastung | Rückenschmerzen, Ausfallzeit | Hebehilfe, Last senken, Arbeitsplatz einstellen, Pausen | 4×3=12 | 6×6×5=180 |
+| Psychosozial | Zeitdruck, Schicht/Nacht, Konflikte, Überlastung? | Psychische Belastung | Erschöpfung, Fehler/Unfall, Krankheit | Last/Personal planen, Pausen, fairer Schichtplan, Ansprechperson | 4×3=12 | 6×6×6=216 |
+
+### Interaktive Checklisten (unten in der App)
+Checklisten: Arbeitsplatz-Begehung, Schweißen, Security-Schicht, Brand, Elektro, Chemie, PSA, Vorfall — je 4–5 Fragen auf DE/EN/FA.
+1. Checkliste auswählen. 2. Jede Frage **Ja / Nein / N/A** (nicht zutreffend) beantworten. 3. **Fortschrittsbalken** zeigt beantwortet/gesamt in %, plus Ja/Nein/N/A-Zählung. 4. **„Risiken aus Nein erstellen“:** Jede Nein-Antwort wird automatisch Risiko im Register + FMEA-Zeile (editierbar, Verantwortlichen/Frist ergänzen). 5. **Export Checklist CSV** lädt Fragen/Antworten/Werte herunter; Register-CSV und Druck/PDF ebenfalls verfügbar.
+Beispiel: Security-Schicht, „Tore verriegelt?“ = Nein → Risiko L=4, S=3, Wert 12 wird erstellt.
+
+## English
+
+### Hazard library & form wizard (top of the app)
+1. **Choose workplace/activity:** All, Workplace, Security, Welding, Chemical, Electrical, Fire, Fall, Ergonomic or Psychosocial. 2. **Answer yes/no questions:** tick = Yes, this hazard applies. Each question shows hazard, consequence, controls, L, S, risk score and FMEA RPN. 3. **Click Auto-fill:** all Yes hazards are added to risk register + FMEA, first example fills the form fields. Everything stays editable — add owner/due date, adjust scores to your situation. 4. **Library click-to-fill:** click a single hazard, form is filled, check/adjust and click Add risk. 5. **Export:** CSV/JSON/PDF buttons in wizard or register.
+Categories with examples: Workplace trips/blocked walkways 3×3=9; Security unauthorised access 4×3=12, RPN 210; Welding sparks/fume/lack of fusion 3×4=12, RPN 160; Chemical exposure/leak 2×4=8; Electrical shock 2×5=10; Fire/blocked escape 3×5=15; Fall from height 3×5=15; Ergonomic lifting/posture 4×3=12; Psychosocial time pressure/shift work 4×3=12. Controls for each are shown in the app library and auto-filled.
+
+### Interactive checklists (bottom of the app)
+Checklists: Workplace Inspection, Welding, Security Shift, Fire, Electrical, Chemical, PPE, Incident — 4–5 questions each in DE/EN/FA.
+1. Select checklist. 2. Answer each question **Yes / No / N/A**. 3. **Progress bar** shows answered/total %, plus Yes/No/N/A counts. 4. **Create risks from No:** every No automatically becomes a register risk + FMEA row (editable, add owner/due date). 5. **Export Checklist CSV** downloads questions/answers/scores; register CSV and print/PDF also available.
+Example: Security Shift, “Gates locked?” = No → risk L=4, S=3, score 12 is created.
+
+## فارسی
+
+### کتابخانه خطرات و دستیار فرم (بالای برنامه)
+۱. **محل کار/فعالیت را انتخاب کنید:** همه، محل کار، امنیت، جوشکاری، شیمیایی، برقی، آتش، سقوط، ارگونومی یا روانی-اجتماعی. ۲. **به پرسش‌های بله/خیر پاسخ دهید:** علامت = بله، این خطر وجود دارد. هر پرسش خطر، پیامد، اقدامات، L، S، امتیاز ریسک و RPN در FMEA را نشان می‌دهد. ۳. **روی تکمیل خودکار کلیک کنید:** همه خطرات بله به ثبت ریسک + FMEA اضافه می‌شوند و مثال اول فیلدهای فرم را پر می‌کند. همه قابل ویرایش است — مسئول/مهلت اضافه و امتیازها را با وضعیت خود تنظیم کنید. ۴. **کتابخانه با کلیک:** روی یک خطر کلیک کنید، فرم پر می‌شود، بررسی/تنظیم و افزودن ریسک را بزنید. ۵. **خروجی:** دکمه‌های CSV/JSON/PDF در دستیار یا ثبت ریسک.
+دسته‌ها با مثال: محل کار لغزش/مسیر مسدود 3×3=9؛ امنیت دسترسی غیرمجاز 4×3=12 و RPN 210؛ جوشکاری جرقه/دود/عدم ذوب و اتصال 3×4=12 و RPN 160؛ شیمیایی مواجهه/نشتی 2×4=8؛ برقی برق‌گرفتگی 2×5=10؛ آتش/مسیر فرار مسدود 3×5=15؛ سقوط از ارتفاع 3×5=15؛ ارگونومی بلند کردن/وضعیت بدن 4×3=12؛ روانی-اجتماعی فشار زمانی/کار شیفتی 4×3=12. اقدامات هر یک در کتابخانه برنامه نشان داده و خودکار پر می‌شود.
+
+### چک‌لیست‌های تعاملی (پایین برنامه)
+چک‌لیست‌ها: بازرسی محل کار، جوشکاری، شیفت امنیت، آتش، برقی، شیمیایی، تجهیزات حفاظت فردی، حادثه — هر یک ۴ تا ۵ پرسش به آلمانی/انگلیسی/فارسی.
+۱. چک‌لیست را انتخاب کنید. ۲. به هر پرسش **بله / خیر / نامرتبط** پاسخ دهید. ۳. **نوار پیشرفت** پاسخ‌داده/کل را به درصد و شمارش بله/خیر/نامرتبط نشان می‌دهد. ۴. **ایجاد ریسک از خیر:** هر پاسخ خیر به‌طور خودکار ریسک ثبت + ردیف FMEA می‌شود (قابل ویرایش، مسئول/مهلت اضافه کنید). ۵. **Export Checklist CSV** پرسش‌ها/پاسخ‌ها/امتیازها را دانلود می‌کند؛ CSV ثبت ریسک و چاپ/PDF نیز موجود است.
+مثال: شیفت امنیت، «دروازه‌ها قفل‌اند؟» = خیر ← ریسک L=4 و S=3 و امتیاز ۱۲ ایجاد می‌شود.
