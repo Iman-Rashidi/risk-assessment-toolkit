@@ -61,6 +61,61 @@ a{color:#67e8f9}section a{color:#0369a1}.lang button{background:#fff;color:#0b3b
 <label>S <input id="fs" type="number" min="1" max="10" value="8" style="width:55px" oninput="calcRPN()"></label>
 <label>O <input id="fo" type="number" min="1" max="10" value="4" style="width:55px" oninput="calcRPN()"></label>
 
+<script>
+hazard.placeholder='Hazard e.g. Hot-work sparks near flammables / Gefährdung z.B. Funkenflug / خطر';
+controls.placeholder='Controls e.g. Permit + fire watch / Maßnahmen z.B. Freigabe + Brandwache / اقدامات';
+owner.placeholder='Owner e.g. HSE / Verantwortlich / مسئول';
+effect.placeholder='Effect e.g. Lack of fusion / Wirkung / اثر';
+fm.placeholder='Failure mode e.g. Lack of fusion';fe.placeholder='Effect e.g. Reduced strength';fc.placeholder='Cause e.g. Low heat input';document.addEventListener('DOMContentLoaded',()=>{fa.placeholder='Actions e.g. WPS check, VT + UT'});
+let help=document.createElement('section');help.innerHTML=`<h2>🆘 Beginner Help / Anfänger-Hilfe / راهنمای مبتدیان — Field by Field</h2>
+<details open><summary><b>Deutsch — Was schreibe ich in jedes Feld?</b></summary>
+<table><tr><th>Feld</th><th>Genau das eintragen</th><th>Schweiß-Beispiel</th><th>Security-Beispiel</th></tr>
+<tr><td>Gefährdung</td><td>Quelle + Situation + wer betroffen ist. Nicht nur „Feuer“.</td><td>Funkenflug bei Heißarbeit nahe brennbaren Stoffen, Schweißer und Umgebung betroffen</td><td>Unbefugter Zutritt durch offenes Tor in der Nachtschicht</td></tr>
+<tr><td>Maßnahmen</td><td>Konkrete Kontrollen nach Hierarchie, keine Floskeln wie „vorsichtig sein“.</td><td>Heißarbeitsfreigabe, brennbare Stoffe entfernen/abdecken, Brandwache 60 Min., Feuerlöscher bereit</td><td>Tor schließen/verriegeln, Zugangskontrolle, Beleuchtung prüfen, Rundgang dokumentieren</td></tr>
+<tr><td>Verantwortlich</td><td>Eine Person/Rolle mit Frist, z.B. „HSE“ + Datum.</td><td>Schweißaufsicht, bis Freitag</td><td>Security-Schichtleiter, sofort</td></tr>
+<tr><td>L (1–5)</td><td>Wie wahrscheinlich? 1 selten, 2 unwahrscheinlich, 3 möglich, 4 wahrscheinlich, 5 fast sicher.</td><td>L=3 möglich</td><td>L=4 wahrscheinlich, wenn Tor oft offen</td></tr>
+<tr><td>S (1–5)</td><td>Wie schlimm im schlimmsten glaubwürdigen Fall? 1 keine Verletzung, 2 Erste Hilfe, 3 ärztliche Behandlung, 4 Ausfallzeit/schwer, 5 tödlich/mehrere Schwerverletzte.</td><td>S=4 Brand mit schwerer Verletzung möglich</td><td>S=3 Diebstahl/Sachschaden, Verletzung möglich</td></tr>
+<tr><td>Fishbone Wirkung</td><td>Ein klares Problem, kein Sammelthema.</td><td>Bindefehler in Schweißnaht</td><td>Wiederholter unbefugter Zutritt</td></tr>
+<tr><td>6M Ursachen</td><td>Je Feld 1–3 mögliche Ursachen, danach mit Nachweisen prüfen.</td><td>Mensch: Technik; Maschine: Strom; Material: feuchte Elektrode; Methode: WPS; Messung: keine UT; Milieu: Wind</td><td>Mensch: Übergabe lückenhaft; Maschine: Schloss defekt; Material: Zaun beschädigt; Methode: kein Rundgang; Messung: Kamera blind; Milieu: dunkel</td></tr>
+<tr><td>FMEA Fehlerart</td><td>Wie kann es versagen? Nicht die Ursache hierher.</td><td>Bindefehler</td><td>Zutrittskontrolle versagt</td></tr>
+<tr><td>FMEA Auswirkung</td><td>Folge für Mensch/Produkt/Anlage.</td><td>Festigkeit reduziert, Leckage möglich</td><td>Diebstahl, Sabotage, Personengefahr</td></tr>
+<tr><td>FMEA Ursache</td><td>Warum passiert es?</td><td>Zu geringe Wärmeeinbringung, WPS nicht eingehalten</td><td>Tor nicht verriegelt, keine Kontrolle</td></tr>
+<tr><td>S/O/D (1–10)</td><td>S Schwere, O Auftreten, D Entdeckung (10 = fast nie entdeckt). RPN=S×O×D.</td><td>S=8 O=4 D=5 RPN=160</td><td>S=7 O=5 D=6 RPN=210</td></tr>
+<tr><td>FMEA Maßnahmen</td><td>Was senkt O oder D? Mit Verantwortlichem/Frist im Register.</td><td>WPS prüfen, Vorwärmung, VT+UT</td><td>Schloss reparieren, Alarm/Kamera, Rundgang-Checkliste</td></tr></table>
+<p><b>Typische Fehler:</b> zu allgemein („Gefahr“, „aufpassen“); Ursache und Auswirkung vertauschen; alles mit 3 bewerten; S zu niedrig, um grün zu werden; keine Frist/kein Verantwortlicher; PSA als einzige Maßnahme; nach Maßnahmen nicht neu bewerten; RPN allein entscheiden lassen (S≥9 immer behandeln).</p></details>
+<details><summary><b>English — Exactly what do I write in each field?</b></summary>
+<table><tr><th>Field</th><th>Write exactly this</th><th>Welding example</th><th>Security example</th></tr>
+<tr><td>Hazard</td><td>Source + situation + who is exposed. Not just “fire”.</td><td>Hot-work sparks near flammables, welder and area exposed</td><td>Unauthorised access through open gate on night shift</td></tr>
+<tr><td>Controls</td><td>Concrete controls by hierarchy, no phrases like “be careful”.</td><td>Hot-work permit, remove/cover flammables, 60-min fire watch, extinguisher ready</td><td>Close/lock gate, access control, check lighting, document patrols</td></tr>
+<tr><td>Owner</td><td>One person/role plus due date.</td><td>Welding supervisor, by Friday</td><td>Security shift leader, immediately</td></tr>
+<tr><td>L (1–5)</td><td>How likely? 1 rare, 2 unlikely, 3 possible, 4 likely, 5 almost certain.</td><td>L=3 possible</td><td>L=4 likely if gate is often open</td></tr>
+<tr><td>S (1–5)</td><td>Worst credible outcome? 1 no injury, 2 first aid, 3 medical treatment, 4 lost-time/serious, 5 fatal/multiple serious injuries.</td><td>S=4 fire with serious injury possible</td><td>S=3 theft/damage, injury possible</td></tr>
+<tr><td>Fishbone effect</td><td>One clear problem, not a broad topic.</td><td>Lack of fusion in weld seam</td><td>Repeated unauthorised access</td></tr>
+<tr><td>6M causes</td><td>1–3 possible causes per field, then verify with evidence.</td><td>Manpower technique; Machine current; Material damp electrode; Method WPS; Measurement no UT; Environment wind</td><td>Manpower handover gap; Machine lock defect; Material fence damage; Method no patrol; Measurement camera blind spot; Environment darkness</td></tr>
+<tr><td>FMEA failure mode</td><td>How can it fail? Not the cause here.</td><td>Lack of fusion</td><td>Access control fails</td></tr>
+<tr><td>FMEA effect</td><td>Consequence for people/product/plant.</td><td>Reduced strength, possible leak</td><td>Theft, sabotage, danger to people</td></tr>
+<tr><td>FMEA cause</td><td>Why does it happen?</td><td>Heat input too low, WPS not followed</td><td>Gate not locked, no checks</td></tr>
+<tr><td>S/O/D (1–10)</td><td>S severity, O occurrence, D detection (10 = almost never detected). RPN=S×O×D.</td><td>S=8 O=4 D=5 RPN=160</td><td>S=7 O=5 D=6 RPN=210</td></tr>
+<tr><td>FMEA actions</td><td>What reduces O or D? Add owner/due date in register.</td><td>Verify WPS, preheat, VT+UT</td><td>Repair lock, alarm/camera, patrol checklist</td></tr></table>
+<p><b>Common mistakes:</b> too vague (“danger”, “be careful”); mixing up cause and effect; scoring everything 3; lowering S to turn green; no owner/due date; PPE as the only control; not re-scoring after actions; deciding by RPN alone (always act on S≥9).</p></details>
+<details><summary><b>فارسی — دقیقاً در هر فیلد چه بنویسم؟</b></summary>
+<table><tr><th>فیلد</th><th>دقیقاً این را بنویسید</th><th>مثال جوشکاری</th><th>مثال امنیت</th></tr>
+<tr><td>خطر</td><td>منبع + وضعیت + چه کسی در معرض است. فقط «آتش» کافی نیست.</td><td>جرقه کار گرم نزدیک مواد قابل اشتعال، جوشکار و محدوده در معرض‌اند</td><td>دسترسی غیرمجاز از دروازه باز در شیفت شب</td></tr>
+<tr><td>اقدامات کنترلی</td><td>کنترل‌های مشخص بر اساس سلسله‌مراتب، نه عبارت‌هایی مثل «مراقب باشید».</td><td>مجوز کار گرم، حذف/پوشاندن مواد قابل اشتعال، نگهبانی آتش ۶۰ دقیقه، کپسول آماده</td><td>بستن/قفل‌کردن دروازه، کنترل دسترسی، بررسی روشنایی، ثبت گشت‌ها</td></tr>
+<tr><td>مسئول</td><td>یک شخص/نقش همراه مهلت.</td><td>سرپرست جوشکاری، تا جمعه</td><td>سرشیفت امنیت، فوری</td></tr>
+<tr><td>L (۱ تا ۵)</td><td>چقدر محتمل؟ ۱ نادر، ۲ بعید، ۳ ممکن، ۴ محتمل، ۵ تقریباً قطعی.</td><td>L=3 ممکن</td><td>L=4 محتمل اگر دروازه اغلب باز است</td></tr>
+<tr><td>S (۱ تا ۵)</td><td>بدترین پیامد باورپذیر؟ ۱ بدون آسیب، ۲ کمک‌های اولیه، ۳ درمان پزشکی، ۴ ازکارافتادگی/جدی، ۵ مرگ/چند آسیب جدی.</td><td>S=4 آتش با آسیب جدی ممکن است</td><td>S=3 سرقت/خسارت، آسیب ممکن است</td></tr>
+<tr><td>اثر استخوان ماهی</td><td>یک مسئله روشن، نه موضوع کلی.</td><td>عدم ذوب و اتصال در درز جوش</td><td>دسترسی غیرمجاز تکراری</td></tr>
+<tr><td>علت‌های 6M</td><td>در هر فیلد ۱ تا ۳ علت احتمالی، سپس با شواهد بررسی کنید.</td><td>نیروی انسانی تکنیک؛ ماشین جریان؛ مواد الکترود مرطوب؛ روش WPS؛ اندازه‌گیری نبود UT؛ محیط باد</td><td>نیروی انسانی خلأ تحویل؛ ماشین نقص قفل؛ مواد آسیب حصار؛ روش نبود گشت؛ اندازه‌گیری نقطه کور دوربین؛ محیط تاریکی</td></tr>
+<tr><td>حالت خرابی FMEA</td><td>چگونه ممکن است خراب شود؟ علت را اینجا ننویسید.</td><td>عدم ذوب و اتصال</td><td>خرابی کنترل دسترسی</td></tr>
+<tr><td>اثر FMEA</td><td>پیامد برای انسان/محصول/تأسیسات.</td><td>کاهش استحکام، نشت ممکن</td><td>سرقت، خرابکاری، خطر برای افراد</td></tr>
+<tr><td>علت FMEA</td><td>چرا اتفاق می‌افتد؟</td><td>حرارت ورودی کم، عدم رعایت WPS</td><td>قفل‌نبودن دروازه، نبود کنترل</td></tr>
+<tr><td>S/O/D (۱ تا ۱۰)</td><td>S شدت، O وقوع، D شناسایی (۱۰ = تقریباً هرگز شناسایی نمی‌شود). RPN=S×O×D.</td><td>S=8 O=4 D=5 RPN=160</td><td>S=7 O=5 D=6 RPN=210</td></tr>
+<tr><td>اقدامات FMEA</td><td>چه چیزی O یا D را کم می‌کند؟ مسئول/مهلت را در ثبت ریسک اضافه کنید.</td><td>بررسی WPS، پیش‌گرمایش، VT+UT</td><td>تعمیر قفل، هشدار/دوربین، چک‌لیست گشت</td></tr></table>
+<p><b>اشتباه‌های رایج:</b> خیلی کلی («خطر»، «مراقب باشید»)؛ جابه‌جا کردن علت و اثر؛ امتیاز ۳ به همه؛ کم‌کردن S برای سبز شدن؛ نبود مسئول/مهلت؛ فقط تجهیزات حفاظت فردی؛ ارزیابی‌نکردن دوباره پس از اقدامات؛ تصمیم فقط بر اساس RPN (S≥9 همیشه نیازمند اقدام است).</p></details>`;
+document.querySelector('main').appendChild(help);
+</script>
+
 <script>let g=document.createElement('p');g.innerHTML='📖 <a href="https://github.com/Iman-Rashidi/risk-assessment-toolkit/blob/main/USER_GUIDE.md">User Guide / Benutzerhandbuch / راهنمای کاربر (DE/EN/FA)</a> · <a href="https://github.com/Iman-Rashidi/risk-assessment-toolkit/blob/main/README.md">README</a>';g.style.cssText='text-align:center;padding:18px';document.body.appendChild(g);</script>
 <label>D <input id="fd" type="number" min="1" max="10" value="5" style="width:55px" oninput="calcRPN()"></label>
 <strong>RPN = <span id="rpn">160</span></strong>
